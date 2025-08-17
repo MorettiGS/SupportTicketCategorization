@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  backend:
+    build: ./backend
+    container_name: ticket-backend
+    environment:
+      - PORT=5000
+      - MODEL_NAME=typeform/distilbert-base-uncased-mnli
+      - BATCH_SIZE=16
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: ticket-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
